@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: d.kotov
+    ports:
+      - "5432:6543"
+    working_dir: /work
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - .:/work
+
+volumes:
+  pgdata:
